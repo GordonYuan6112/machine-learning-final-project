@@ -54,5 +54,5 @@ python make_report.py
 
 **附加题（BBC 文本分类）**
 - 方法：LSTM（RNN）文本分类器（词嵌入 → LSTM → 时间维最大池化 → 全连接）。
-- 优化：基线单层单向 LSTM vs 双向 LSTM + Dropout 正则化。
+- 优化：基线单层单向 LSTM vs 双向 LSTM + 池化层后 Dropout 正则化。
 - 指标与可视化：准确率/精确率/召回率/F1、损失与准确率曲线、混淆矩阵、优化对比。

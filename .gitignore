@@ -5,3 +5,8 @@ __pycache__/
 
 # 题目材料（非实验产物，不上传）
 大作业题目（完整版）.pdf
+
+# 以下文件仅本地保留、不上传（报告另交，生成脚本为本地工具）
+make_report.py
+make_notebook.py
+实验报告.docx
