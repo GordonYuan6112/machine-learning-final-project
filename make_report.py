@@ -6,6 +6,8 @@ from docx import Document
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 FONT = "Microsoft YaHei"
 RES = os.path.join("results", "metrics.json")
@@ -88,6 +90,29 @@ def add_table(headers, rows):
     return table
 
 
+def add_hyperlink(paragraph, url, text, color="0563C1"):
+    """在段落中插入一个可点击的超链接。"""
+    part = paragraph.part
+    r_id = part.relate_to(url, RT.HYPERLINK, is_external=True)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), r_id)
+    run = OxmlElement("w:r")
+    rPr = OxmlElement("w:rPr")
+    c = OxmlElement("w:color")
+    c.set(qn("w:val"), color)
+    rPr.append(c)
+    u = OxmlElement("w:u")
+    u.set(qn("w:val"), "single")
+    rPr.append(u)
+    run.append(rPr)
+    t = OxmlElement("w:t")
+    t.text = text
+    run.append(t)
+    hyperlink.append(run)
+    paragraph._p.append(hyperlink)
+    return hyperlink
+
+
 def add_cls_report_table(report, class_names):
     """渲染 classification_report(output_dict=True) 为逐类别表格。"""
     rows = []
@@ -123,6 +148,22 @@ add_para("基于多类机器学习的 ECG5000 分类与深度学习的 BBC 文�
          align=WD_ALIGN_PARAGRAPH.CENTER, color=(0x44, 0x44, 0x44), space_after=2)
 add_para("姓名：__________    学号：__________    班级：__________", size=11,
          align=WD_ALIGN_PARAGRAPH.CENTER, space_after=14)
+
+# ============================ 摘要 ============================
+GITHUB_URL = "https://github.com/GordonYuan6112/machine-learning-final-project"
+add_heading("摘要", 1)
+add_para(
+    "本实验围绕机器学习与深度学习的分类任务展开，分别选取 ECG5000 心电图数据集（基础题）与 "
+    "BBC 新闻文本数据集（附加题）开展实践。基础题应用逻辑回归、K 近邻、支持向量机、随机森林、"
+    "多层感知机共 5 类有监督方法，以及 K-Means 1 类无监督方法进行对比，计算准确率、精确率、召回率、"
+    "F1 等指标并可视化训练过程与混淆矩阵；进而按训练集 5 折交叉验证选定随机森林作为最优方法，从超参数"
+    "调优、特征工程与特征选择、PCA 降维三个角度进行优化。附加题构建 LSTM（RNN）文本分类器，比较基线"
+    "单层单向 LSTM 与优化双向 LSTM + Dropout 正则化的性能。结果表明，多种机器学习方法均能有效完成"
+    f"心电信号分类（测试集准确率最高达 {get('支持向量机 SVM', 'accuracy')}），PCA 降维在基本保持精度的"
+    "同时显著压缩了特征维度；双向 LSTM 将 BBC 文本分类测试集准确率由 "
+    f"{getb('LSTM(基线)', 'accuracy')} 提升至 {getb('LSTM(优化)', 'accuracy')}。")
+p = add_para("本实验的完整代码、数据、结果与可视化图均已开源，GitHub 下载链接：", space_after=2)
+add_hyperlink(p, GITHUB_URL, GITHUB_URL)
 
 # ============================ 一、数据集背景 ============================
 add_heading("一、数据集背景", 1)
