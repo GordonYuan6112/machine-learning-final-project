@@ -1,0 +1,77 @@
+{
+  "dataset": "BBC News",
+  "n_docs": 2225,
+  "n_classes": 5,
+  "classes": [
+    "business",
+    "entertainment",
+    "politics",
+    "sport",
+    "tech"
+  ],
+  "n_train": 1780,
+  "n_test": 445,
+  "n_train_fit": 1513,
+  "n_val": 267,
+  "max_vocab": 8000,
+  "max_len": 200,
+  "n_truncated": 1964,
+  "truncation_ratio": 0.8827,
+  "LSTM(基线)": {
+    "accuracy": 0.9169,
+    "precision": 0.9141,
+    "recall": 0.9166,
+    "f1": 0.9147
+  },
+  "LSTM(优化)": {
+    "accuracy": 0.9258,
+    "precision": 0.931,
+    "recall": 0.9246,
+    "f1": 0.9264
+  },
+  "classification_report": {
+    "business": {
+      "precision": 0.8761061946902655,
+      "recall": 0.9705882352941176,
+      "f1-score": 0.9209302325581395,
+      "support": 102.0
+    },
+    "entertainment": {
+      "precision": 0.9736842105263158,
+      "recall": 0.961038961038961,
+      "f1-score": 0.9673202614379085,
+      "support": 77.0
+    },
+    "politics": {
+      "precision": 0.8539325842696629,
+      "recall": 0.9047619047619048,
+      "f1-score": 0.8786127167630058,
+      "support": 84.0
+    },
+    "sport": {
+      "precision": 0.9789473684210527,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9441624365482234,
+      "support": 102.0
+    },
+    "tech": {
+      "precision": 0.9722222222222222,
+      "recall": 0.875,
+      "f1-score": 0.9210526315789473,
+      "support": 80.0
+    },
+    "accuracy": 0.9258426966292135,
+    "macro avg": {
+      "precision": 0.9309785160259038,
+      "recall": 0.9246307613954674,
+      "f1-score": 0.9264156557772448,
+      "support": 445.0
+    },
+    "weighted avg": {
+      "precision": 0.9296567696726072,
+      "recall": 0.9258426966292135,
+      "f1-score": 0.9263163845257893,
+      "support": 445.0
+    }
+  }
+}

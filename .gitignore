@@ -1,0 +1,7 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 题目材料（非实验产物，不上传）
+大作业题目（完整版）.pdf

@@ -1,0 +1,121 @@
+{
+  "dataset": "ECG5000",
+  "n_total": 5000,
+  "n_timesteps": 140,
+  "n_train": 4500,
+  "n_test": 500,
+  "逻辑回归 LogisticRegression": {
+    "accuracy": 0.956,
+    "precision": 0.8928,
+    "recall": 0.6601,
+    "f1": 0.7363
+  },
+  "逻辑回归 LogisticRegression (CV)": 0.9467,
+  "K近邻 KNN": {
+    "accuracy": 0.962,
+    "precision": 0.7115,
+    "recall": 0.583,
+    "f1": 0.6268
+  },
+  "K近邻 KNN (CV)": 0.9469,
+  "支持向量机 SVM": {
+    "accuracy": 0.968,
+    "precision": 0.7685,
+    "recall": 0.6147,
+    "f1": 0.6671
+  },
+  "支持向量机 SVM (CV)": 0.9491,
+  "随机森林 RandomForest": {
+    "accuracy": 0.964,
+    "precision": 0.7329,
+    "recall": 0.603,
+    "f1": 0.6493
+  },
+  "随机森林 RandomForest (CV)": 0.9504,
+  "多层感知机 MLP": {
+    "accuracy": 0.968,
+    "precision": 0.7311,
+    "recall": 0.6429,
+    "f1": 0.679
+  },
+  "多层感知机 MLP (CV)": 0.9398,
+  "KMeans聚类": {
+    "accuracy": 0.686,
+    "ARI": 0.5197,
+    "NMI": 0.5647
+  },
+  "超参数调优后": {
+    "accuracy": 0.962,
+    "precision": 0.7253,
+    "recall": 0.583,
+    "f1": 0.6304
+  },
+  "selected_features": [
+    "最小值(min)",
+    "最大值(max)",
+    "中位数(median)",
+    "25分位数(p25)",
+    "75分位数(p75)",
+    "极差(range)"
+  ],
+  "特征工程+选择": {
+    "accuracy": 0.946,
+    "precision": 0.6878,
+    "recall": 0.5471,
+    "f1": 0.59
+  },
+  "PCA降维": {
+    "accuracy": 0.964,
+    "precision": 0.7509,
+    "recall": 0.5936,
+    "f1": 0.6449
+  },
+  "best_method": "随机森林 RandomForest",
+  "best_accuracy": 0.964,
+  "best_cv_accuracy": 0.9504,
+  "classification_report": {
+    "正常(Normal)": {
+      "precision": 0.9864864864864865,
+      "recall": 1.0,
+      "f1-score": 0.9931972789115646,
+      "support": 292.0
+    },
+    "R-on-T室性早搏": {
+      "precision": 0.9308510638297872,
+      "recall": 0.9887005649717514,
+      "f1-score": 0.958904109589041,
+      "support": 177.0
+    },
+    "室性早搏(PVC)": {
+      "precision": 0.8,
+      "recall": 0.4,
+      "f1-score": 0.5333333333333333,
+      "support": 10.0
+    },
+    "室上性早搏(SP)": {
+      "precision": 0.9090909090909091,
+      "recall": 0.5263157894736842,
+      "f1-score": 0.6666666666666666,
+      "support": 19.0
+    },
+    "未分类搏动(UB)": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 2.0
+    },
+    "accuracy": 0.962,
+    "macro avg": {
+      "precision": 0.7252856918814367,
+      "recall": 0.5830032708890871,
+      "f1-score": 0.6304202777001211,
+      "support": 500.0
+    },
+    "weighted avg": {
+      "precision": 0.9561748392493074,
+      "recall": 0.962,
+      "f1-score": 0.9554792656788743,
+      "support": 500.0
+    }
+  }
+}
